@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocPulse</title>
+<meta name="claude:search" content="One-page landing site for DocPulse, a service that checks the code examples in AI developer-tool documentation every night and reports the ones a new release broke, with a ready fix. It shows a night timeline, a broken example with its fix, a sample weekly report for a fictional company, pilot pricing and an FAQ. Swiss timetable style in black, white and signal red; a SaaS landing page.">
+<meta name="description" content="DocPulse runs the code examples in your docs every night and tells you the morning after a release breaks one, with a tested fix ready to merge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e4002b'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident product site for engineers, plain and exact
+   IDEA a railway night timetable: what happened overnight, minute by minute, ready by morning
+   PICTURE the night's timetable beside the docs example it caught, broken line and tested fix
+   COLOUR white ground, black ink, signal red #e4002b for broken, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for display + Archivo text, JetBrains Mono for code only
+   LAYOUT title across the top, timetable + code card beneath; phone: title, timetable, code */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--redink:light-dark(#c40025,#ff4d6a);--code:light-dark(#f6f6f6,#151515);--inv:light-dark(#0b0b0b,#f2f2f2);--invink:light-dark(#ffffff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,64px);max-width:16ch}
+h2{font-size:clamp(30px,3.6vw,44px);max-width:22ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:56ch}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:21px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:24px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+.hero{border-top:6px solid var(--ink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .side{display:grid;gap:22px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pic{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;margin-top:clamp(32px,4vw,56px);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.tt{padding:22px 24px;background:var(--soft)}
+.tt .cap{font-size:14px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;gap:12px}
+.tt ol{list-style:none;margin:0;padding:0}
+.tt li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.tt li b{font-stretch:112%;font-size:22px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt li.hot b,.tt li.hot span strong{color:var(--redink)}
+.tt li.done{border-top:2px solid var(--ink)}
+.card{background:var(--code);border-left:2px solid var(--ink);display:flex;flex-direction:column}
+.card .bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.card .bar span:not(.tag){color:var(--mute)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag.r{background:var(--red);color:#fff}
+.tag.k{background:var(--ink);color:var(--bg)}
+.tag.g{background:var(--line);color:var(--ink)}
+pre{margin:0;padding:16px 18px;font-size:14px;line-height:1.65;overflow-x:auto}
+.del{display:block;background:color-mix(in srgb,var(--red) 14%,transparent);box-shadow:inset 3px 0 var(--red)}
+.add{display:block;background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 3px 0 var(--ink)}
+.err{margin:0 18px;padding:12px 14px;border:1.5px solid var(--red);border-radius:6px;font-size:13.5px;color:var(--redink);overflow-wrap:anywhere}
+.card .label{padding:16px 18px 0;font-size:14px;font-weight:700}
+.card .foot{margin-top:auto;padding:14px 18px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.proof{background:var(--inv);color:var(--invink)}
+.proof .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;align-items:center}
+.big{font-stretch:125%;font-weight:800;font-size:clamp(84px,13vw,176px);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.big em{font-style:normal;color:var(--red)}
+.proof p{font-size:18px;max-width:52ch}
+.proof p+p{margin-top:14px;opacity:.75;font-size:16px}
+.dots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-top:22px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;border:2px solid currentColor;opacity:.55}
+.dots i.b{background:var(--red);border-color:var(--red);opacity:1}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:6px solid var(--ink)}
+.grid4>div{padding:22px 22px 6px 0;display:grid;gap:10px;align-content:start}
+.grid4>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.grid4 .when{font-stretch:112%;font-weight:800;font-size:28px;line-height:1}
+.grid4 p{color:var(--mute);font-size:16px}
+.not{margin-top:32px;padding:18px 22px;background:var(--soft);border-radius:8px;display:flex;gap:10px 32px;flex-wrap:wrap;font-size:15px}
+.not b{white-space:nowrap}
+.report{border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:2px solid var(--ink)}
+.rhead h3{font-size:22px}
+.rhead span{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-bottom:1px solid var(--line)}
+.kpis div{padding:16px 22px;border-right:1px solid var(--line)}
+.kpis b{display:block;font-stretch:112%;font-size:clamp(28px,3vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis small{font-size:14px;color:var(--mute)}
+.kpis .r b{color:var(--redink)}
+.trend{display:flex;align-items:end;gap:6px;height:48px;margin-top:6px}
+.trend i{flex:1;background:var(--line);border-radius:2px 2px 0 0}
+.trend i:last-child{background:var(--red)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+td code{font-size:13px;color:var(--redink)}
+td.pg{font-weight:600}
+tr:last-child td{border-bottom:0}
+.note{padding:12px 22px;font-size:13px;color:var(--mute);background:var(--soft)}
+.pilot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.price{border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.price .ph{padding:24px;background:var(--inv);color:var(--invink)}
+.price .amt{font-stretch:112%;font-weight:800;font-size:clamp(44px,5vw,60px);line-height:1;white-space:nowrap}
+.price .amt small{font-size:18px;font-weight:600;opacity:.75;letter-spacing:0}
+.price ul{margin:0;padding:22px 24px;list-style:none;display:grid;gap:12px}
+.price li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:16px}
+.price li svg{margin-top:4px}
+.price .pf{padding:0 24px 24px;display:grid;gap:12px}
+.mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.mail button{min-height:36px;padding:0 12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;font:600 14px "Archivo",sans-serif;cursor:pointer}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.steps b{font-stretch:112%;font-weight:800;white-space:nowrap}
+.steps span{color:var(--mute)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:6px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-weight:700;font-size:18px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 18px;color:var(--mute);max-width:60ch}
+.close{background:var(--red);color:#fff}
+.close .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.close h2{max-width:20ch}
+.close .btn{background:#fff;border-color:#fff;color:#0b0b0b}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero .top,.sec-head,.proof .wrap,.pilot .wrap{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4>div:nth-child(3){padding-left:0;border-left:0}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pic{grid-template-columns:minmax(0,1fr)}.card{border-left:0;border-top:2px solid var(--ink)}.links{display:none}}
+@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}.grid4>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.dots{gap:4px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.tt li b{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.tt li.hot b{animation:blink 1.6s ease-in-out 3}}
+@keyframes blink{50%{opacity:.25}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="DocPulse home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#e4002b"/><path d="M4 17h6l3-8 5 15 3-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      DocPulse
+    </a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#report">Sample report</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn red js-mail" href="#pilot">Request a pilot</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Catch broken docs examples the night a release breaks them.</h1>
+      <div class="side">
+        <p class="lead">DocPulse runs the code examples in your docs every night. When a new SDK release breaks one, you know by morning, with the exact page, the error and a tested fix ready to merge. Before a developer copies it, and before they file the issue.</p>
+        <div class="ctas">
+          <a class="btn red js-mail" href="#pilot">Request a pilot</a>
+          <a class="btn ghost" href="#report">See a sample report</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pic" role="img" aria-label="Example: a release at 21:40 breaks a quickstart example; DocPulse catches it overnight and delivers the error and a tested fix by 08:00.">
+      <div class="tt">
+        <div class="cap"><span>One night, one release</span><span>Example</span></div>
+        <ol>
+          <li><b>21:40</b><span>Your team ships <strong>v2.4.0</strong> of the SDK. A class is renamed.</span></li>
+          <li class="hot"><b>02:10</b><span><strong>Quickstart example fails</strong> against the new release.</span></li>
+          <li><b>02:16</b><span>Failure confirmed a second time, from a clean start.</span></li>
+          <li><b>02:31</b><span>Fix written and run end to end. It works.</span></li>
+          <li class="done"><b>08:00</b><span>In your inbox: page, error, the release that caused it, and the fix.</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="bar"><strong>docs / quickstart / create-an-index</strong><span class="tag r">Broken since v2.4.0</span></div>
+        <pre><code><span class="del">from acmevec import Client</span>client = Client(api_key=os.environ["ACME_API_KEY"])
+index = client.create_index("docs", dimension=1536)</code></pre>
+        <p class="err mono">ImportError: cannot import name 'Client' from 'acmevec'</p>
+        <p class="label">Tested fix, ready to merge</p>
+        <pre><code><span class="del">- from acmevec import Client</span><span class="add">+ from acmevec import AcmeClient</span><span class="del">- client = Client(api_key=os.environ["ACME_API_KEY"])</span><span class="add">+ client = AcmeClient(api_key=os.environ["ACME_API_KEY"])</span></code></pre>
+        <p class="foot">Illustration with a fictional SDK. Real findings look exactly like this.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <div>
+      <div class="big" aria-hidden="true"><em>15</em>/30</div>
+      <div class="dots" aria-hidden="true"></div>
+    </div>
+    <div>
+      <h2 id="proof-h" style="margin-bottom:20px">Half the AI dev-tool docs we checked had a broken example.</h2>
+      <p>We ran the Python examples in the public docs of 30 AI and LLM developer-tool companies: model APIs, agent frameworks, vector databases, eval tools. 15 had at least one example that fails on the current release of their own SDK. Every one of those was confirmed by hand.</p>
+      <p>In several cases a user had already opened a GitHub issue about the broken example. The docs team heard about it from a frustrated developer, days or weeks after the release.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-h">Your docs, checked while you sleep.</h2>
+      <p class="lead">No install, no repo access, no setup on your side. Send us your docs URL and we take it from there.</p>
+    </div>
+    <div class="grid4">
+      <div><span class="when">Every night</span><h3>Every example, run for real</h3><p>Each code example on your docs pages runs against your latest published release, the way a new user would copy and paste it.</p></div>
+      <div><span class="when">Verified</span><h3>Only real breakage</h3><p>Every failure is confirmed twice and checked by a person before it reaches you. No noise, no false alarms, no "might be broken".</p></div>
+      <div><span class="when">Fix ready</span><h3>A fix you can merge</h3><p>Each finding comes with a small, tested fix. Merge it yourself, or we open the pull request on your docs repo for you.</p></div>
+      <div><span class="when">Monday</span><h3>One weekly report</h3><p>What broke, what got fixed, what is still open, and the trend. One page your docs and DevRel team can read in two minutes.</p></div>
+    </div>
+    <div class="not">
+      <span><b>Works with</b> Python examples on any public docs site</span>
+      <span><b>Coming next</b> TypeScript and JavaScript examples</span>
+      <span><b>We never need</b> your code, your keys or your accounts</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="report" aria-labelledby="rep-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="rep-h">What lands in your inbox every Monday.</h2>
+      <p class="lead">A sample weekly report for a fictional vector database, Acme Vector. Your report has the same shape, with your pages and your releases.</p>
+    </div>
+    <div class="report">
+      <div class="rhead"><h3>Acme Vector docs health, week 50</h3><span>Dec 7 to Dec 13 &middot; SDK acmevec 2.4.0</span></div>
+      <div class="kpis">
+        <div><small>Examples checked</small><b>186</b></div>
+        <div><small>Passing</small><b>97.8%</b></div>
+        <div class="r"><small>Broken now</small><b>4</b><small>2 new this week</small></div>
+        <div><small>Fixed this week</small><b>1</b></div>
+        <div><small>Broken, last 8 weeks</small><div class="trend" id="trend" aria-label="Broken examples per week over the last 8 weeks: 1, 1, 2, 3, 2, 3, 3, 4"></div></div>
+      </div>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Docs page</th><th>What fails</th><th>Status</th><th>Since</th><th>Fix</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="note">Sample data for a fictional company. No real customer data is shown on this page.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band pilot" id="pilot" aria-labelledby="pilot-h" style="background:var(--soft)">
+  <div class="wrap">
+    <div>
+      <h2 id="pilot-h">Join the pilot. Five to ten teams, hands-on.</h2>
+      <p class="lead" style="margin-top:18px">We are onboarding a small group of AI and LLM dev-tool companies and working closely with each one. You get the full service, and a direct line to the person running it.</p>
+      <ol class="steps">
+        <li><b>Day 1</b><span>You reply with your docs URL. That is the whole setup.</span></li>
+        <li><b>Day 2</b><span>Your first full report: every broken example we found, with fixes.</span></li>
+        <li><b>Every night</b><span>New breakage caught the morning after a release.</span></li>
+        <li><b>Every Monday</b><span>Your weekly report, and a short call if you want one.</span></li>
+      </ol>
+    </div>
+    <div class="price">
+      <div class="ph">
+        <p style="font-weight:700;margin-bottom:8px">Pilot</p>
+        <div class="amt">$0 <small>first month</small></div>
+        <p style="margin-top:10px;opacity:.8">Then $199 a month. Cancel any time, no contract.</p>
+      </div>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nightly check of every Python example in your docs</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Morning-after alert when a release breaks one</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A tested fix for every finding, as a pull request if you like</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly docs health report for your team</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your say in what we build next</span></li>
+      </ul>
+      <div class="pf">
+        <a class="btn red js-mail" href="#pilot">Request a pilot by email</a>
+        <div class="mail"><span>or write to</span><strong class="js-addr">ahmad.saeedkhan@gmail.com</strong><button type="button" id="copy">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="faq-h">Questions teams ask first.</h2><p class="lead">Anything else, just ask. We usually reply the same day.</p></div>
+    <div class="faq">
+      <div>
+        <details open><summary>Do you need access to our code or repo?</summary><p>No. We work from your public docs, exactly as your users see them. If you want fixes as pull requests, we open them on your public docs repo like any outside contributor would.</p></details>
+        <details><summary>Will you flag things that aren't really broken?</summary><p>We work hard not to. A finding only reaches you after the failure is confirmed twice, the fix is shown to work, and a person has looked at it. If we are not sure, we don't send it.</p></details>
+        <details><summary>What about examples that need an API key?</summary><p>We catch what breaks in the example itself: renamed classes, removed methods, changed arguments, wrong imports. We never ask for your keys or your users' keys.</p></details>
+      </div>
+      <div>
+        <details><summary>Which languages and docs platforms?</summary><p>Python examples today, on any public docs site, whatever it is built with. TypeScript and JavaScript are next, and pilot teams help decide the order.</p></details>
+        <details><summary>How is this different from tests in CI?</summary><p>Your CI tests your SDK. DocPulse tests what your users copy from your docs, every night, against what you actually published. Those two drift apart with every release.</p></details>
+        <details><summary>What happens after the pilot month?</summary><p>If DocPulse saved you a support thread or two, it continues at $199 a month. If not, you stop and keep every report and fix we sent.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">Want to know what is broken in your docs today?</h2>
+    <a class="btn js-mail" href="#pilot">Request a pilot</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 DocPulse. Docs health for AI and LLM developer tools.</span>
+    <span>Contact: <span class="js-addr">ahmad.saeedkhan@gmail.com</span></span>
+  </div>
+</footer>
+
+<script>
+{
+  /* Set your contact email here; every button and address on the page uses it. */
+  const EMAIL = "ahmad.saeedkhan@gmail.com";
+  const SUBJECT = "DocPulse pilot";
+  const BODY = "Hi,\n\nWe'd like to try DocPulse on our docs.\n\nDocs URL: \nCompany: \n\nThanks";
+
+  const href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(BODY);
+  document.querySelectorAll(".js-mail").forEach(a => a.href = href);
+  document.querySelectorAll(".js-addr").forEach(s => s.textContent = EMAIL);
+
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(EMAIL); copy.textContent = "Copied"; }
+    catch (e) { copy.textContent = "Select the address to copy"; }
+    setTimeout(() => copy.textContent = "Copy", 2000);
+  });
+
+  const dots = document.querySelector(".dots");
+  const broken = [0,2,3,5,7,8,10,13,14,16,19,21,24,26,28];
+  dots.innerHTML = Array.from({length:30}, (_, i) => '<i class="' + (broken.includes(i) ? "b" : "") + '"></i>').join("");
+
+  const trend = [1,1,2,3,2,3,3,4];
+  const max = Math.max(...trend);
+  document.getElementById("trend").innerHTML = trend.map(v => '<i style="height:' + (v / max * 100) + '%"></i>').join("");
+
+  const rows = [
+    ["Quickstart › Create an index", "ImportError: cannot import name 'Client' from 'acmevec'", ["New", "r"], "v2.4.0", "Ready"],
+    ["Integrations › LangChain retriever", "AttributeError: 'Index' object has no attribute 'upsert_many'", ["New", "r"], "v2.4.0", "Ready"],
+    ["Guides › Hybrid search", "TypeError: query() got an unexpected keyword argument 'top_k'", ["Open, 3 weeks", "k"], "v2.3.0", "PR open"],
+    ["Guides › Metadata filters", "ModuleNotFoundError: No module named 'acmevec.filters'", ["Open, 1 week", "k"], "v2.3.2", "Your call"],
+    ["Reference › Batch writes", "Fixed by your team on Tuesday", ["Fixed", "g"], "v2.3.2", "Done"]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("rows").innerHTML = rows.map(r =>
+    '<tr><td class="pg" data-l="Docs page">' + esc(r[0]) + '</td>' +
+    '<td data-l="What fails">' + (r[2][1] === "g" ? esc(r[1]) : '<code>' + esc(r[1]) + '</code>') + '</td>' +
+    '<td data-l="Status"><span class="tag ' + r[2][1] + '">' + esc(r[2][0]) + '</span></td>' +
+    '<td data-l="Since" style="white-space:nowrap">' + esc(r[3]) + '</td>' +
+    '<td data-l="Fix" style="white-space:nowrap">' + esc(r[4]) + '</td></tr>'
+  ).join("");
+}
+</script>
+</body>
+</html>
