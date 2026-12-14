@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocPulse</title>
-<meta name="claude:search" content="One-page landing site for DocPulse, a service that checks the code examples in AI developer-tool documentation every night and reports the ones a new release broke, with a ready fix. It shows a night timeline, a broken example with its fix, a sample weekly report for a fictional company, pilot pricing and an FAQ. Swiss timetable style in black, white and signal red; a SaaS landing page.">
-<meta name="description" content="DocPulse runs the code examples in your docs every night and tells you the morning after a release breaks one, with a tested fix ready to merge.">
+<meta name="claude:search" content="One-page landing site for DocPulse, a service that checks the code examples in AI developer-tool documentation every night and reports the ones a new release broke, with a ready fix. It shows a night timeline, a broken example with its fix, a sample weekly report for a fictional company, a 15-day free trial with pricing, an FAQ and links to privacy and terms pages. Swiss timetable style in black, white and signal red; a SaaS landing page.">
+<meta name="description" content="DocPulse runs the code examples in your docs every night and tells you the morning after a release breaks one, with a tested fix ready to merge where possible.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e4002b'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,8 +119,8 @@ tr:last-child td{border-bottom:0}
 .mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--mute)}
 .mail button{min-height:36px;padding:0 12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;font:600 14px "Archivo",sans-serif;cursor:pointer}
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.steps b{font-stretch:112%;font-weight:800;white-space:nowrap}
+.steps li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.steps b{font-stretch:112%;font-weight:800}
 .steps span{color:var(--mute)}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:6px solid var(--ink)}
 details{border-bottom:1px solid var(--line)}
@@ -165,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="top">
       <h1>Catch broken docs examples the night a release breaks them.</h1>
       <div class="side">
-        <p class="lead">DocPulse runs the code examples in your docs every night. When a new SDK release breaks one, you know by morning, with the exact page, the error and a tested fix ready to merge. Before a developer copies it, and before they file the issue.</p>
+        <p class="lead">DocPulse runs the code examples in your docs every night. When a new SDK release breaks one, you hear about it the next morning, with the exact page, the error and, in most cases, a tested fix ready to merge. Often before a developer copies it, and before anyone files an issue.</p>
         <div class="ctas">
           <a class="btn red js-mail" href="#pilot">Request a pilot</a>
           <a class="btn ghost" href="#report">See a sample report</a>
@@ -191,7 +191,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
         <p class="err mono">ImportError: cannot import name 'Client' from 'acmevec'</p>
         <p class="label">Tested fix, ready to merge</p>
         <pre><code><span class="del">- from acmevec import Client</span><span class="add">+ from acmevec import AcmeClient</span><span class="del">- client = Client(api_key=os.environ["ACME_API_KEY"])</span><span class="add">+ client = AcmeClient(api_key=os.environ["ACME_API_KEY"])</span></code></pre>
-        <p class="foot">Illustration with a fictional SDK. Real findings look exactly like this.</p>
+        <p class="foot">Illustration with a fictional SDK. Real findings follow the same format.</p>
       </div>
     </div>
   </div>
@@ -205,8 +205,8 @@ index = client.create_index("docs", dimension=1536)</code></pre>
     </div>
     <div>
       <h2 id="proof-h" style="margin-bottom:20px">Half the AI dev-tool docs we checked had a broken example.</h2>
-      <p>We ran the Python examples in the public docs of 30 AI and LLM developer-tool companies: model APIs, agent frameworks, vector databases, eval tools. 15 had at least one example that fails on the current release of their own SDK. Every one of those was confirmed by hand.</p>
-      <p>In several cases a user had already opened a GitHub issue about the broken example. The docs team heard about it from a frustrated developer, days or weeks after the release.</p>
+      <p>In December 2026 we checked the Python examples in the public docs of 30 AI and LLM developer-tool companies: model APIs, agent frameworks, vector databases, eval tools. At 15 of them, at least one example failed on the current release of the SDK it uses. Each of those failures was reproduced a second time and reviewed by a person.</p>
+      <p>In several cases a user had already opened a GitHub issue about the broken example. The docs team heard about it from a user first.</p>
     </div>
   </div>
 </section>
@@ -218,14 +218,14 @@ index = client.create_index("docs", dimension=1536)</code></pre>
       <p class="lead">No install, no repo access, no setup on your side. Send us your docs URL and we take it from there.</p>
     </div>
     <div class="grid4">
-      <div><span class="when">Every night</span><h3>Every example, run for real</h3><p>Each code example on your docs pages runs against your latest published release, the way a new user would copy and paste it.</p></div>
-      <div><span class="when">Verified</span><h3>Only real breakage</h3><p>Every failure is confirmed twice and checked by a person before it reaches you. No noise, no false alarms, no "might be broken".</p></div>
-      <div><span class="when">Fix ready</span><h3>A fix you can merge</h3><p>Each finding comes with a small, tested fix. Merge it yourself, or we open the pull request on your docs repo for you.</p></div>
+      <div><span class="when">Every night</span><h3>Your examples, run for real</h3><p>The runnable Python examples on your docs pages run against your latest published release, the way a new user would copy and paste them.</p></div>
+      <div><span class="when">Verified</span><h3>Only real breakage</h3><p>Every failure is reproduced a second time and reviewed by a person before it reaches you. When we are not sure, we leave it out rather than send you noise.</p></div>
+      <div><span class="when">Fix ready</span><h3>A fix you can merge</h3><p>Most findings come with a small, tested fix. Merge it yourself, or we open the pull request on your docs repo for you. When a fix needs your judgment, we say so.</p></div>
       <div><span class="when">Monday</span><h3>One weekly report</h3><p>What broke, what got fixed, what is still open, and the trend. One page your docs and DevRel team can read in two minutes.</p></div>
     </div>
     <div class="not">
-      <span><b>Works with</b> Python examples on any public docs site</span>
-      <span><b>Coming next</b> TypeScript and JavaScript examples</span>
+      <span><b>Works with</b> Python examples on most public docs sites</span>
+      <span><b>Planned</b> TypeScript and JavaScript examples</span>
       <span><b>We never need</b> your code, your keys or your accounts</span>
     </div>
   </div>
@@ -264,7 +264,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
       <p class="lead" style="margin-top:18px">We are onboarding a small group of AI and LLM dev-tool companies and working closely with each one. You get the full service, and a direct line to the person running it.</p>
       <ol class="steps">
         <li><b>Day 1</b><span>You reply with your docs URL. That is the whole setup.</span></li>
-        <li><b>Day 2</b><span>Your first full report: every broken example we found, with fixes.</span></li>
+        <li><b>Within 2 days</b><span>Your first full report: the broken examples we found, with fixes where we have them.</span></li>
         <li><b>Every night</b><span>New breakage caught the morning after a release.</span></li>
         <li><b>Every Monday</b><span>Your weekly report, and a short call if you want one.</span></li>
       </ol>
@@ -272,13 +272,13 @@ index = client.create_index("docs", dimension=1536)</code></pre>
     <div class="price">
       <div class="ph">
         <p style="font-weight:700;margin-bottom:8px">Pilot</p>
-        <div class="amt">$0 <small>first month</small></div>
-        <p style="margin-top:10px;opacity:.8">Then $199 a month. Cancel any time, no contract.</p>
+        <div class="amt">15 days <small>free</small></div>
+        <p style="margin-top:10px;opacity:.8">Then $199 a month, billed monthly in USD. Cancel any time before the trial ends and you pay nothing. No contract.</p>
       </div>
       <ul>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nightly check of every Python example in your docs</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Morning-after alert when a release breaks one</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A tested fix for every finding, as a pull request if you like</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nightly check of the runnable Python examples in your docs</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>An alert the next morning when a release breaks one</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tested fixes where possible, as pull requests if you like</span></li>
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly docs health report for your team</span></li>
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your say in what we build next</span></li>
       </ul>
@@ -292,17 +292,17 @@ index = client.create_index("docs", dimension=1536)</code></pre>
 
 <section class="band" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="faq-h">Questions teams ask first.</h2><p class="lead">Anything else, just ask. We usually reply the same day.</p></div>
+    <div class="sec-head"><h2 id="faq-h">Questions teams ask first.</h2><p class="lead">Anything else, just ask. We reply within one working day.</p></div>
     <div class="faq">
       <div>
         <details open><summary>Do you need access to our code or repo?</summary><p>No. We work from your public docs, exactly as your users see them. If you want fixes as pull requests, we open them on your public docs repo like any outside contributor would.</p></details>
-        <details><summary>Will you flag things that aren't really broken?</summary><p>We work hard not to. A finding only reaches you after the failure is confirmed twice, the fix is shown to work, and a person has looked at it. If we are not sure, we don't send it.</p></details>
+        <details><summary>Will you flag things that aren't really broken?</summary><p>We work hard not to. A finding only reaches you after the failure has been reproduced a second time and a person has reviewed it. If we are not sure, we don't send it. No checker is perfect, so if one looks wrong, tell us and we fix it the same week.</p></details>
         <details><summary>What about examples that need an API key?</summary><p>We catch what breaks in the example itself: renamed classes, removed methods, changed arguments, wrong imports. We never ask for your keys or your users' keys.</p></details>
       </div>
       <div>
-        <details><summary>Which languages and docs platforms?</summary><p>Python examples today, on any public docs site, whatever it is built with. TypeScript and JavaScript are next, and pilot teams help decide the order.</p></details>
+        <details><summary>Which languages and docs platforms?</summary><p>Python examples today, on most public docs sites. Pages behind a login are not supported yet. TypeScript and JavaScript are planned, and pilot teams help decide the order.</p></details>
         <details><summary>How is this different from tests in CI?</summary><p>Your CI tests your SDK. DocPulse tests what your users copy from your docs, every night, against what you actually published. Those two drift apart with every release.</p></details>
-        <details><summary>What happens after the pilot month?</summary><p>If DocPulse saved you a support thread or two, it continues at $199 a month. If not, you stop and keep every report and fix we sent.</p></details>
+        <details><summary>How does the free trial work?</summary><p>You get 15 days of the full service for free. If you keep it, it continues at $199 a month. Cancel before day 15 and you are not charged, and you keep every report and fix we sent. Details are in our <a href="/terms#cancellation">terms</a>.</p></details>
       </div>
     </div>
   </div>
@@ -318,7 +318,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
 <footer>
   <div class="wrap">
     <span>&copy; 2026 DocPulse. Docs health for AI and LLM developer tools.</span>
-    <span>Contact: <span class="js-addr">contact@docpulseai.dev</span></span>
+    <span><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <span class="js-addr">contact@docpulseai.dev</span></span>
   </div>
 </footer>
 
