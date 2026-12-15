@@ -6,7 +6,8 @@
 <title>Privacy policy · DocPulse</title>
 <meta name="claude:search" content="Privacy policy page for DocPulse, a docs-health service for AI developer-tool companies. It explains what personal data is collected through the website, email, outreach and paid subscriptions, which service providers are used, how long data is kept and how to exercise privacy rights. Plain legal document in black, white and red.">
 <meta name="description" content="How DocPulse handles personal data: what we collect, why, who processes it, how long we keep it and your rights.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e4002b'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -52,11 +53,16 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14p
 footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--mute)}
 @media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:8px 6px}}
+.lg{display:block;height:32px;width:auto}
+.dk{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lt{display:none}:root:not([data-theme=light]) .dk{display:block}}
+:root[data-theme=dark] .lt{display:none}
+:root[data-theme=dark] .dk{display:block}
 </style>
 </head>
 <body>
 <nav aria-label="Main"><div class="in">
-<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#e4002b"/><path d="M4 17h6l3-8 5 15 3-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>DocPulse</a>
+<a class="brand" href="/" aria-label="DocPulse home"><img class="lg lt" src="/assets/logo.png" alt="DocPulse" width="153" height="32"><img class="lg dk" src="/assets/logo-dark.png" alt="" width="153" height="32"></a>
 <div class="links"><a href="/">Home</a><a href="/privacy" aria-current="page">Privacy</a><a href="/terms">Terms</a></div>
 </div></nav>
 <main>
