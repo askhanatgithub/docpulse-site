@@ -159,7 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#pilot">Pilot</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn red js-mail" href="#pilot">Request a pilot</a>
+    <a class="btn red js-mail" data-trial="Start free trial" href="#pilot">Request a pilot</a>
   </div>
 </nav>
 
@@ -170,7 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="side">
         <p class="lead">DocPulse runs the code examples in your docs every night. When a new SDK release breaks one, you hear about it the next morning, with the exact page, the error and, in most cases, a tested fix ready to merge. Often before a developer copies it, and before anyone files an issue.</p>
         <div class="ctas">
-          <a class="btn red js-mail" href="#pilot">Request a pilot</a>
+          <a class="btn red js-mail" data-trial="Start free trial" href="#pilot">Request a pilot</a>
           <a class="btn ghost" href="#report">See a sample report</a>
         </div>
       </div>
@@ -266,7 +266,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
       <h2 id="pilot-h">Join the pilot. Five to ten teams, hands-on.</h2>
       <p class="lead" style="margin-top:18px">We are onboarding a small group of AI and LLM dev-tool companies and working closely with each one. You get the full service, and a direct line to the person running it.</p>
       <ol class="steps">
-        <li><b>Day 1</b><span>You reply with your docs URL. That is the whole setup.</span></li>
+        <li><b>Day 1</b><span>You give us your docs URL and Python package name. That is the whole setup.</span></li>
         <li><b>Within 2 days</b><span>Your first full report: the broken examples we found, with fixes where we have them.</span></li>
         <li><b>Every night</b><span>New breakage caught the morning after a release.</span></li>
         <li><b>Every Monday</b><span>Your weekly report, and a short call if you want one.</span></li>
@@ -286,7 +286,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
         <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your say in what we build next</span></li>
       </ul>
       <div class="pf">
-        <a class="btn red js-mail" href="#pilot">Request a pilot by email</a>
+        <a class="btn red js-mail" data-trial="Start your 15-day free trial" href="#pilot">Request a pilot by email</a>
         <div class="mail"><span>or write to</span><strong class="js-addr">contact@docpulseai.dev</strong><button type="button" id="copy">Copy</button></div>
       </div>
     </div>
@@ -305,6 +305,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
       <div>
         <details><summary>Which languages and docs platforms?</summary><p>Python examples today, on most public docs sites. Pages behind a login are not supported yet. TypeScript and JavaScript are planned, and pilot teams help decide the order.</p></details>
         <details><summary>How is this different from tests in CI?</summary><p>Your CI tests your SDK. DocPulse tests what your users copy from your docs, every night, against what you actually published. Those two drift apart with every release.</p></details>
+        <details><summary>Do I need a card to start?</summary><p>Yes. You add a card when the trial starts, through Stripe. Nothing is charged during the 15 days, and if you cancel before day 15 you pay nothing.</p></details>
         <details><summary>How does the free trial work?</summary><p>You get 15 days of the full service for free. If you keep it, it continues at $199 a month. Cancel before day 15 and you are not charged, and you keep every report and fix we sent. Details are in our <a href="/terms#cancellation">terms</a>.</p></details>
       </div>
     </div>
@@ -314,7 +315,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
 <section class="band close" aria-labelledby="close-h">
   <div class="wrap">
     <h2 id="close-h">Want to know what is broken in your docs today?</h2>
-    <a class="btn js-mail" href="#pilot">Request a pilot</a>
+    <a class="btn js-mail" data-trial="Start free trial" href="#pilot">Request a pilot</a>
   </div>
 </section>
 
@@ -329,11 +330,17 @@ index = client.create_index("docs", dimension=1536)</code></pre>
 {
   /* Set your contact email here; every button and address on the page uses it. */
   const EMAIL = "contact@docpulseai.dev";
+  /* Paste your LIVE Stripe payment link here to turn the main buttons into "Start free trial".
+     Leave it empty and the buttons open an email instead. Never put a test/sandbox link here. */
+  const TRIAL_URL = "";
   const SUBJECT = "DocPulse pilot";
   const BODY = "Hi,\n\nWe'd like to try DocPulse on our docs.\n\nDocs URL: \nCompany: \n\nThanks";
 
   const href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(BODY);
-  document.querySelectorAll(".js-mail").forEach(a => a.href = href);
+  document.querySelectorAll(".js-mail").forEach(a => {
+    if (TRIAL_URL && a.dataset.trial) { a.href = TRIAL_URL; a.textContent = a.dataset.trial; }
+    else a.href = href;
+  });
   document.querySelectorAll(".js-addr").forEach(s => s.textContent = EMAIL);
 
   const copy = document.getElementById("copy");
