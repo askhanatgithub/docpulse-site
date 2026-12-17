@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · DocPulse</title>
+<meta name="claude:search" content="Welcome page shown to new DocPulse customers after they start the 15-day free trial through Stripe. It confirms the signup and lists what happens next: first report within two working days, nightly checks, weekly reports, and how to cancel. Plain black, white and red page."><meta name="robots" content="noindex">
+<meta name="description" content="Your DocPulse trial has started. Here is what happens next.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal, plain legal text from a small honest service
+   IDEA a well-set memo: black on white, one red rule, numbered clauses
+   PICTURE none; the clauses are the content
+   COLOUR white, black ink, signal red #e4002b for rules and links; night #0e0e0e
+   TYPE Archivo wide 800 for headings + Archivo text
+   LAYOUT one 720px column, contents row under the title */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--redink:light-dark(#c40025,#ff4d6a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--redink)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:21px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a[aria-current]{color:var(--ink);font-weight:700}
+main{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px) 48px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;padding-top:18px;border-top:6px solid var(--ink)}
+.meta{color:var(--mute);font-size:15px;margin:0 0 20px}
+.sum{background:var(--soft);border-left:4px solid var(--red);padding:16px 20px;border-radius:0 8px 8px 0;margin:0 0 28px}
+.sum p{margin:0}
+.sum ul{margin:8px 0 0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;padding:0 0 24px;margin:0 0 8px;border-bottom:1px solid var(--line);list-style:none}
+.toc a{color:var(--mute);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+h2{font-stretch:112%;font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:36px 0 10px}
+p,li{max-width:68ch}
+ul{padding-left:22px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:8px 6px}}
+.lg{display:block;height:32px;width:auto}
+.dk{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lt{display:none}:root:not([data-theme=light]) .dk{display:block}}
+:root[data-theme=dark] .lt{display:none}
+:root[data-theme=dark] .dk{display:block}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="in">
+<a class="brand" href="/" aria-label="DocPulse home"><img class="lg lt" src="/assets/logo.png" alt="DocPulse" width="153" height="32"><img class="lg dk" src="/assets/logo-dark.png" alt="" width="153" height="32"></a>
+<div class="links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</div></nav>
+<main>
+<h1>Your trial has started.</h1>
+<p class="meta">Thanks for signing up for DocPulse.</p>
+<div class="sum"><p><strong>Nothing is charged for 15 days.</strong> If DocPulse isn't useful, cancel before the trial ends and you pay nothing.</p></div>
+<h2>What happens next</h2>
+<ul class="steps2">
+<li><strong>Within 1 working day:</strong> we email you from contact@docpulseai.dev to confirm your docs URL and package, and ask anything we need.</li>
+<li><strong>Within 2 working days:</strong> your first full report, with the broken examples we found and fixes where we have them.</li>
+<li><strong>Every night:</strong> your examples are checked against your latest release. If one breaks, you hear about it the next morning.</li>
+<li><strong>Every Monday:</strong> your weekly docs health report.</li>
+</ul>
+<h2>Need anything?</h2>
+<p>Reply to any of our emails or write to <a href="mailto:contact@docpulseai.dev">contact@docpulseai.dev</a>. To cancel or update your card, use the "Manage subscription" link in your Stripe receipt, or just email us. The details are in our <a href="/terms#cancellation">terms</a>.</p>
+<p style="margin-top:28px"><a href="/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;background:#e4002b;color:#fff;font-weight:700;text-decoration:none">Back to docpulseai.dev</a></p>
+</main>
+<footer><div class="in"><span>&copy; 2026 DocPulse. Docs health for AI and LLM developer tools.</span><span><a href="/">Home</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:contact@docpulseai.dev">contact@docpulseai.dev</a></span></div></footer>
+</body>
+</html>
