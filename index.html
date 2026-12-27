@@ -109,6 +109,7 @@ td.pg{font-weight:600}
 tr:last-child td{border-bottom:0}
 .note{padding:12px 22px;font-size:13px;color:var(--mute);background:var(--soft)}
 .pilot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.plans{display:grid;gap:20px}
 .price{border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .price .ph{padding:24px;background:var(--inv);color:var(--invink)}
 .price .amt{font-stretch:112%;font-weight:800;font-size:clamp(44px,5vw,60px);line-height:1;white-space:nowrap}
@@ -159,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#pilot">Pilot</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn red js-mail" data-trial="Start free trial" href="#pilot">Request a pilot</a>
+    <a class="btn red" href="#pilot">Start free trial</a>
   </div>
 </nav>
 
@@ -170,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="side">
         <p class="lead">DocPulse runs the code examples in your docs every night. When a new SDK release breaks one, you hear about it the next morning, with the exact page, the error and, in most cases, a tested fix ready to merge. Often before a developer copies it, and before anyone files an issue.</p>
         <div class="ctas">
-          <a class="btn red js-mail" data-trial="Start free trial" href="#pilot">Request a pilot</a>
+          <a class="btn red" href="#pilot">Start free trial</a>
           <a class="btn ghost" href="#report">See a sample report</a>
         </div>
       </div>
@@ -223,7 +224,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
     <div class="grid4">
       <div><span class="when">Every night</span><h3>Your examples, run for real</h3><p>The runnable Python examples on your docs pages run against your latest published release, the way a new user would copy and paste them.</p></div>
       <div><span class="when">Verified</span><h3>Only real breakage</h3><p>Every failure is reproduced a second time and reviewed by a person before it reaches you. When we are not sure, we leave it out rather than send you noise.</p></div>
-      <div><span class="when">Fix ready</span><h3>A fix you can merge</h3><p>Most findings come with a small, tested fix. Merge it yourself, or we open the pull request on your docs repo for you. When a fix needs your judgment, we say so.</p></div>
+      <div><span class="when">Fix ready</span><h3>A fix you can merge</h3><p>Most findings come with a small, tested fix. Apply it yourself, or choose Auto PR and we open the pull request on your docs repo for you. When a fix needs your judgment, we say so.</p></div>
       <div><span class="when">Monday</span><h3>One weekly report</h3><p>What broke, what got fixed, what is still open, and the trend. One page your docs and DevRel team can read in two minutes.</p></div>
     </div>
     <div class="not">
@@ -264,7 +265,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
   <div class="wrap">
     <div>
       <h2 id="pilot-h">Join the pilot. Five to ten teams, hands-on.</h2>
-      <p class="lead" style="margin-top:18px">We are onboarding a small group of AI and LLM dev-tool companies and working closely with each one. You get the full service, and a direct line to the person running it.</p>
+      <p class="lead" style="margin-top:18px">We are onboarding a small group of AI and LLM dev-tool companies and working closely with each one. You get a direct line to the person running it.</p>
       <ol class="steps">
         <li><b>Day 1</b><span>You give us your docs URL and Python package name. That is the whole setup.</span></li>
         <li><b>Within 2 days</b><span>Your first full report: the broken examples we found, with fixes where we have them.</span></li>
@@ -272,23 +273,39 @@ index = client.create_index("docs", dimension=1536)</code></pre>
         <li><b>Every Monday</b><span>Your weekly report, and a short call if you want one.</span></li>
       </ol>
     </div>
-    <div class="price">
-      <div class="ph">
-        <p style="font-weight:700;margin-bottom:8px">Pilot</p>
-        <div class="amt">15 days <small>free</small></div>
-        <p style="margin-top:10px;opacity:.8">Then $199 a month, billed monthly in USD. Cancel any time before the trial ends and you pay nothing. No contract.</p>
+    <div class="plans">
+      <div class="price">
+        <div class="ph">
+          <p style="font-weight:700;margin-bottom:8px">Standard</p>
+          <div class="amt">$99 <small>a month</small></div>
+          <p style="margin-top:10px;opacity:.8">First 15 days free, then billed monthly in USD. Cancel any time before the trial ends and you pay nothing. No contract.</p>
+        </div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nightly check of the runnable Python examples in your docs</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>An alert the next morning when a release breaks one</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tested fixes where possible, ready for you to apply</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly docs health report for your team</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your say in what we build next</span></li>
+        </ul>
+        <div class="pf">
+          <a class="btn red js-mail" data-plan="standard" data-trial="Start your 15-day free trial" href="mailto:contact@docpulseai.dev">Request a pilot by email</a>
+        </div>
       </div>
-      <ul>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nightly check of the runnable Python examples in your docs</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>An alert the next morning when a release breaks one</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tested fixes where possible, as pull requests if you like</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly docs health report for your team</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your say in what we build next</span></li>
-      </ul>
-      <div class="pf">
-        <a class="btn red js-mail" data-trial="Start your 15-day free trial" href="#pilot">Request a pilot by email</a>
-        <div class="mail"><span>or write to</span><strong class="js-addr">contact@docpulseai.dev</strong><button type="button" id="copy">Copy</button></div>
+      <div class="price">
+        <div class="ph">
+          <p style="font-weight:700;margin-bottom:8px">Auto PR</p>
+          <div class="amt">$149 <small>a month</small></div>
+          <p style="margin-top:10px;opacity:.8">First 15 days free, then billed monthly in USD. Cancel any time before the trial ends and you pay nothing. No contract.</p>
+        </div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Standard</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fixes opened automatically as pull requests on your public docs repo, where possible</span></li>
+        </ul>
+        <div class="pf">
+          <a class="btn red js-mail" data-plan="autopr" data-trial="Start your 15-day free trial" href="mailto:contact@docpulseai.dev">Request a pilot by email</a>
+        </div>
       </div>
+      <div class="mail"><span>Questions? Write to</span><strong class="js-addr">contact@docpulseai.dev</strong><button type="button" id="copy">Copy</button></div>
     </div>
   </div>
 </section>
@@ -298,7 +315,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
     <div class="sec-head"><h2 id="faq-h">Questions teams ask first.</h2><p class="lead">Anything else, just ask. We reply within one working day.</p></div>
     <div class="faq">
       <div>
-        <details open><summary>Do you need access to our code or repo?</summary><p>No. We work from your public docs, exactly as your users see them. If you want fixes as pull requests, we open them on your public docs repo like any outside contributor would.</p></details>
+        <details open><summary>Do you need access to our code or repo?</summary><p>No. We work from your public docs, exactly as your users see them. With the Auto PR plan, we open fixes as pull requests on your public docs repo, like any outside contributor would.</p></details>
         <details><summary>Will you flag things that aren't really broken?</summary><p>We work hard not to. A finding only reaches you after the failure has been reproduced a second time and a person has reviewed it. If we are not sure, we don't send it. No checker is perfect, so if one looks wrong, tell us and we fix it the same week.</p></details>
         <details><summary>What about examples that need an API key?</summary><p>We catch what breaks in the example itself: renamed classes, removed methods, changed arguments, wrong imports. We never ask for your keys or your users' keys.</p></details>
       </div>
@@ -306,7 +323,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
         <details><summary>Which languages and docs platforms?</summary><p>Python examples today, on most public docs sites. Pages behind a login are not supported yet. TypeScript and JavaScript are planned, and pilot teams help decide the order.</p></details>
         <details><summary>How is this different from tests in CI?</summary><p>Your CI tests your SDK. DocPulse tests what your users copy from your docs, every night, against what you actually published. Those two drift apart with every release.</p></details>
         <details><summary>Do I need a card to start?</summary><p>Yes. You add a card when the trial starts, through Stripe. Nothing is charged during the 15 days, and if you cancel before day 15 you pay nothing.</p></details>
-        <details><summary>How does the free trial work?</summary><p>You get 15 days of the full service for free. If you keep it, it continues at $199 a month. Cancel before day 15 and you are not charged, and you keep every report and fix we sent. Details are in our <a href="/terms#cancellation">terms</a>.</p></details>
+        <details><summary>How does the free trial work?</summary><p>You get 15 days of the plan you choose for free. If you keep it, it continues at $99 a month (Standard) or $149 a month (Auto PR). Cancel before day 15 and you are not charged, and you keep every report and fix we sent. Details are in our <a href="/terms#cancellation">terms</a>.</p></details>
       </div>
     </div>
   </div>
@@ -315,7 +332,7 @@ index = client.create_index("docs", dimension=1536)</code></pre>
 <section class="band close" aria-labelledby="close-h">
   <div class="wrap">
     <h2 id="close-h">Want to know what is broken in your docs today?</h2>
-    <a class="btn js-mail" data-trial="Start free trial" href="#pilot">Request a pilot</a>
+    <a class="btn" href="#pilot">Start free trial</a>
   </div>
 </section>
 
@@ -330,15 +347,19 @@ index = client.create_index("docs", dimension=1536)</code></pre>
 {
   /* Set your contact email here; every button and address on the page uses it. */
   const EMAIL = "contact@docpulseai.dev";
-  /* Paste your LIVE Stripe payment link here to turn the main buttons into "Start free trial".
-     Leave it empty and the buttons open an email instead. Never put a test/sandbox link here. */
-  const TRIAL_URL = "https://buy.stripe.com/14A6oH0MY6m83ik0LWfjG00";
+  /* Paste your LIVE Stripe payment links here, one per plan. A plan with an empty link shows
+     an email button instead. Never put a test/sandbox link here. */
+  const TRIAL_URLS = {
+    standard: "https://buy.stripe.com/6oU8wP3Za6m81accuEfjG01", // $99 a month
+    autopr: "https://buy.stripe.com/5kQaEX53eaCo6uwgKUfjG02", // $149 a month
+  };
   const SUBJECT = "DocPulse pilot";
   const BODY = "Hi,\n\nWe'd like to try DocPulse on our docs.\n\nDocs URL: \nCompany: \n\nThanks";
 
   const href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(BODY);
   document.querySelectorAll(".js-mail").forEach(a => {
-    if (TRIAL_URL && a.dataset.trial) { a.href = TRIAL_URL; a.textContent = a.dataset.trial; }
+    const url = TRIAL_URLS[a.dataset.plan];
+    if (url) { a.href = url; a.textContent = a.dataset.trial; }
     else a.href = href;
   });
   document.querySelectorAll(".js-addr").forEach(s => s.textContent = EMAIL);
